@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QRify – Create Your QR Code in Seconds</title>
+  <meta name="description" content="Create, customize, and download QR codes for free. No registration required.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔳</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#home" class="logo"><span class="logo-mark">▦</span>QRify</a>
+      <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#how">How It Works</a>
+        <a href="#contact">Contact</a>
+        <a href="#generator" class="btn btn-sm">Create QR</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <div class="blob b1"></div><div class="blob b2"></div>
+      <div class="container hero-inner">
+        <span class="pill">Free · No sign-up · Runs in your browser</span>
+        <h1>Generate <span class="grad">QR Codes</span> Instantly</h1>
+        <p class="tagline">Create Your QR Code in Seconds</p>
+        <p class="lead">Create, customize, and download QR codes for free.</p>
+        <a href="#generator" class="btn btn-lg">Start Generating</a>
+      </div>
+    </section>
+
+    <!-- ============ GENERATOR ============ -->
+    <section class="section" id="generator">
+      <div class="container">
+        <div class="gen-card">
+          <!-- Left: inputs -->
+          <div class="gen-form">
+            <h2>QR Generator</h2>
+            <div class="tabs" id="tabs" role="tablist" aria-label="QR code type"></div>
+
+            <form id="qrForm" novalidate>
+              <div class="fields" id="fields"></div>
+
+              <h3>Customize</h3>
+              <div class="grid2">
+                <div class="field"><label for="fgColor">Foreground</label>
+                  <div class="color"><input type="color" id="fgColor" value="#5b21b6"><input type="text" id="fgHex" value="#5B21B6" maxlength="7" aria-label="Foreground hex"></div></div>
+                <div class="field"><label for="bgColor">Background</label>
+                  <div class="color"><input type="color" id="bgColor" value="#ffffff"><input type="text" id="bgHex" value="#FFFFFF" maxlength="7" aria-label="Background hex"></div></div>
+                <div class="field"><label for="size">Size</label>
+                  <select id="size"><option value="200">200 × 200</option><option value="300" selected>300 × 300</option><option value="400">400 × 400</option><option value="600">600 × 600</option><option value="1000">1000 × 1000</option></select></div>
+                <div class="field"><label for="dotStyle">Pattern style</label>
+                  <select id="dotStyle"><option value="square">Square</option><option value="rounded" selected>Rounded</option><option value="dots">Dots</option><option value="classy">Classy</option><option value="classy-rounded">Classy rounded</option><option value="extra-rounded">Extra rounded</option></select></div>
+                <div class="field"><label for="eyeStyle">Corner style</label>
+                  <select id="eyeStyle"><option value="square">Square</option><option value="dot">Dot</option><option value="extra-rounded" selected>Extra rounded</option></select></div>
+                <div class="field"><label for="logo">Center logo</label>
+                  <div class="logo-row"><input type="file" id="logo" accept="image/png,image/jpeg,image/svg+xml,image/webp"><button type="button" class="link-btn" id="logoClear" hidden>Remove</button></div></div>
+              </div>
+              <p class="err" id="formErr" role="alert"></p>
+
+              <div class="actions">
+                <button type="submit" class="btn">Generate QR Code</button>
+                <button type="button" class="btn btn-ghost" id="resetBtn">Reset</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right: preview -->
+          <aside class="preview">
+            <h3>Live preview</h3>
+            <div class="qr-stage">
+              <div id="qrBox" class="qr-box" hidden></div>
+              <div id="empty" class="empty"><span>▦</span><p>Fill in the details and your QR code appears here.</p></div>
+            </div>
+            <p class="warn" id="warn" role="status"></p>
+            <div class="dl">
+              <button class="btn btn-sm" id="dlPng" disabled>Download PNG</button>
+              <button class="btn btn-sm btn-alt" id="dlSvg" disabled>Download SVG</button>
+              <button class="btn btn-sm btn-ghost" id="copyBtn" disabled>Copy image</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="section alt" id="features">
+      <div class="container">
+        <h2 class="center">Everything you need, nothing you don’t</h2>
+        <p class="sub">QRify keeps it simple so you can get a scannable code and move on.</p>
+        <div class="cards">
+          <article class="card"><div class="ico">⚡</div><h3>Free QR generation</h3><p>Create as many codes as you like. There are no limits and no watermarks.</p></article>
+          <article class="card"><div class="ico">🧩</div><h3>Multiple QR formats</h3><p>Links, text, email, phone, WhatsApp, Wi-Fi, SMS, and contact cards.</p></article>
+          <article class="card"><div class="ico">🎨</div><h3>Custom colors</h3><p>Pick your own colors, pattern style, corner shape, and center logo.</p></article>
+          <article class="card"><div class="ico">🖼️</div><h3>High-quality downloads</h3><p>Save sharp PNG files or scalable SVG vectors that print cleanly at any size.</p></article>
+          <article class="card"><div class="ico">🔒</div><h3>No registration required</h3><p>Everything runs in your browser. Your data never leaves your device.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="section" id="how">
+      <div class="container">
+        <h2 class="center">How it works</h2>
+        <p class="sub">Four quick steps from idea to scannable code.</p>
+        <ol class="steps">
+          <li><span class="num">1</span><h3>Select your QR code type</h3><p>Choose from URL, text, email, phone, WhatsApp, Wi-Fi, SMS, or vCard.</p></li>
+          <li><span class="num">2</span><h3>Enter your information</h3><p>Fill in the fields. We check them for you as you type.</p></li>
+          <li><span class="num">3</span><h3>Customize your QR code</h3><p>Change colors, style, size, and add your logo.</p></li>
+          <li><span class="num">4</span><h3>Download and share</h3><p>Save as PNG or SVG, or copy the image straight to your clipboard.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section alt" id="contact">
+      <div class="container narrow">
+        <h2 class="center">Contact us</h2>
+        <p class="sub">Questions or feedback? Send us a note.</p>
+        <form class="contact" id="contactForm" novalidate>
+          <div class="grid2">
+            <div class="field"><label for="cName">Name</label><input id="cName" type="text" autocomplete="name"><small class="err"></small></div>
+            <div class="field"><label for="cEmail">Email</label><input id="cEmail" type="email" autocomplete="email"><small class="err"></small></div>
+          </div>
+          <div class="field"><label for="cMsg">Message</label><textarea id="cMsg" rows="4"></textarea><small class="err"></small></div>
+          <button class="btn" type="submit">Send message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container foot-inner">
+      <a href="#home" class="logo"><span class="logo-mark">▦</span>QRify</a>
+      <nav class="foot-links">
+        <a href="#" data-info="about">About Us</a>
+        <a href="#contact">Contact</a>
+        <a href="#" data-info="privacy">Privacy Policy</a>
+      </nav>
+      <p>© <span id="year"></span> QRify. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <dialog id="infoDialog"><h3 id="infoTitle"></h3><div id="infoBody"></div><button class="btn btn-sm" id="infoClose">Close</button></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- QR library (supports styles, logo, PNG/SVG export) -->
+  <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
